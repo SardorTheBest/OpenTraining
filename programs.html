@@ -1,0 +1,207 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Программы тренировок</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b1544;
+            --surface: rgba(255, 255, 255, 0.96);
+            --surface-strong: #ffffff;
+            --text: #1f2a4a;
+            --text-muted: #5f6d92;
+            --accent: #3d7bff;
+            --accent-dark: #1b4bd6;
+            --accent-soft: rgba(61, 123, 255, 0.16);
+            --shadow: 0 20px 45px rgba(15, 31, 76, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Roboto', Arial, sans-serif;
+            background: radial-gradient(circle at top, rgba(61, 123, 255, 0.18), transparent 25%),
+                linear-gradient(180deg, #eaf0ff 0%, #f7f9ff 40%, #dce4ff 100%);
+            color: var(--text);
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 80% 20%, rgba(61, 123, 255, 0.14), transparent 22%),
+                radial-gradient(circle at 10% 50%, rgba(0, 166, 255, 0.1), transparent 18%);
+            pointer-events: none;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 15px 40px rgba(15, 31, 76, 0.08);
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.25s ease;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--accent);
+        }
+
+        header {
+            margin: 0 auto;
+            max-width: 1100px;
+            padding: 80px 24px 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: clamp(2.8rem, 4vw, 4.2rem);
+            line-height: 1.02;
+            letter-spacing: -0.04em;
+        }
+
+        header p {
+            margin: 22px auto 0;
+            max-width: 720px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.75;
+        }
+
+        main {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+
+        .program-grid {
+            display: grid;
+            gap: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            margin-top: 40px;
+        }
+
+        .program-card {
+            background: var(--surface-strong);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .program-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 28px 55px rgba(15, 31, 76, 0.14);
+        }
+
+        .program-card h2 {
+            margin: 0 0 16px;
+            font-size: 1.6rem;
+            color: var(--text);
+        }
+
+        .program-card p,
+        .program-card li {
+            color: var(--text-muted);
+            line-height: 1.75;
+        }
+
+        .program-card ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .program-card li {
+            margin-bottom: 12px;
+        }
+
+        footer {
+            padding: 30px 20px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding-top: 60px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="examples.html">Примеры упражнений</a>
+        <a class="active" href="programs.html">Программы тренировок</a>
+    </nav>
+
+    <header>
+        <h1>Программы тренировок без веса</h1>
+        <p>Планы для домашней тренировки с собственным весом — удобно, просто и доступно каждому.</p>
+    </header>
+
+    <main>
+        <section class="program-grid">
+            <article class="program-card">
+                <h2>Программа для начинающих</h2>
+                <p>Тренировки 3 раза в неделю, комфортный ритм для старта.</p>
+                <ul>
+                    <li><strong>День 1:</strong> Отжимания (3x10), Планка (3x20 сек), Джампинг Джек (3x1 мин)</li>
+                    <li><strong>День 2:</strong> Приседания (3x15), Выпады назад (3x12 на ногу), Мостик ягодичный (3x15)</li>
+                    <li><strong>День 3:</strong> Альпинист (3x20), Скручивания (3x15), Планка боковая (2x20 сек на сторону)</li>
+                </ul>
+            </article>
+
+            <article class="program-card">
+                <h2>Программа для среднего уровня</h2>
+                <p>Тренировки 4 раза в неделю с большим объёмом движения.</p>
+                <ul>
+                    <li><strong>День 1:</strong> Отжимания широкие (4x15), Планка с подъемом ноги (4x10), Прыжки на месте (4x40 сек)</li>
+                    <li><strong>День 2:</strong> Приседания плие (4x18), Выпрыгивания (4x12), Мостик ягодичный на одной ноге (3x10)</li>
+                    <li><strong>День 3:</strong> Динамичная планка (4x30 сек), Велосипед (4x20), Бёрпи (4x10)</li>
+                    <li><strong>День 4:</strong> Лёгкий кардио-цикл — ходьба на месте, махи ногами и растяжка.</li>
+                </ul>
+            </article>
+
+            <article class="program-card">
+                <h2>Программа для продвинутых</h2>
+                <p>Интенсивные домашние тренировки 5 раз в неделю.</p>
+                <ul>
+                    <li><strong>День 1:</strong> Отжимания с узкой постановкой (5x20), Планка (5x45 сек), Русские скручивания (5x20)</li>
+                    <li><strong>День 2:</strong> Пистолетики с поддержкой (4x10 на ногу), Бёрпи с прыжком (4x12), Прыжки в приседе (4x15)</li>
+                    <li><strong>День 3:</strong> Альпинист упорный (5x30), Мостик ягодичный (5x20), Планка боковая (4x30 сек)</li>
+                    <li><strong>День 4:</strong> Кардио HIIT — Джампинг Джек, бег на месте, прыжки высоко.</li>
+                    <li><strong>День 5:</strong> Восстановительная тренировка с растяжкой и лёгкими движениями.</li>
+                </ul>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Сайт про спорт. Все права защищены.</p>
+    </footer>
+</body>
+
+</html>
